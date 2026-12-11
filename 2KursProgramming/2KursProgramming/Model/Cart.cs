@@ -20,8 +20,12 @@ namespace _2KursProgramming.Model
                     {
                         x += item.Cost;
                     }
+                    return x;
                 }
-                return x;
+                else
+                {
+                    return 0.0;
+                }
             }
         }
         public List<Item> CartItems

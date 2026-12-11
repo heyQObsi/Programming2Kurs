@@ -15,6 +15,7 @@ namespace _2KursProgramming
             customersTab1.CustomersUpdater = _store.Cutomers;
             cartsTab1.CartCustomersUpdater = _store.Cutomers;
             cartsTab1.CartItemUpdater = _store.Items;
+            ordersTab1.OrderCustomers = _store.Cutomers;
         }
 
         private void MainIcon_SelectedIndexChanged(object sender, EventArgs e)
@@ -22,6 +23,7 @@ namespace _2KursProgramming
             if (MainIcon.SelectedIndex >= 0)
             {
                 cartsTab1.RefreshData();
+                ordersTab1.RefreshData();
             }
         }
     }

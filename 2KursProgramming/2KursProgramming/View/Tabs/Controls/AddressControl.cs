@@ -12,6 +12,23 @@ namespace _2KursProgramming.View.Tabs.Controls
 {
     public partial class AddressControl : UserControl
     {
+        private bool _readonly;
+        [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool ReadOnly
+        {
+            get => _readonly;
+            set
+            {
+                _readonly = value;
+                PostIndexTextbox.ReadOnly = value;
+                CountryTextbox.ReadOnly = value;
+                CityTextbox.ReadOnly = value;
+                StreetTextbox.ReadOnly = value;
+                BuildingTextbox.ReadOnly = value;
+                ApartmentTextbox.ReadOnly = value;
+            }
+        }
         private Address? _address = new Address();
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Address? ControlAddress1

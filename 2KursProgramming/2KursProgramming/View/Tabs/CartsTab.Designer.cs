@@ -134,7 +134,7 @@
             // ClearCartButton
             // 
             ClearCartButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            ClearCartButton.Location = new Point(374, 321);
+            ClearCartButton.Location = new Point(373, 321);
             ClearCartButton.Margin = new Padding(4, 3, 4, 3);
             ClearCartButton.Name = "ClearCartButton";
             ClearCartButton.Size = new Size(106, 40);
@@ -148,7 +148,7 @@
             PriceTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             PriceTxt.AutoSize = true;
             PriceTxt.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            PriceTxt.Location = new Point(418, 287);
+            PriceTxt.Location = new Point(417, 287);
             PriceTxt.Margin = new Padding(4, 0, 4, 0);
             PriceTxt.Name = "PriceTxt";
             PriceTxt.Size = new Size(58, 25);
@@ -161,7 +161,7 @@
             AmountTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             AmountTxt.AutoSize = true;
             AmountTxt.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            AmountTxt.Location = new Point(421, 269);
+            AmountTxt.Location = new Point(420, 269);
             AmountTxt.Margin = new Padding(4, 0, 4, 0);
             AmountTxt.Name = "AmountTxt";
             AmountTxt.Size = new Size(53, 13);
@@ -182,7 +182,7 @@
             // RemoveItemButton
             // 
             RemoveItemButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            RemoveItemButton.Location = new Point(261, 321);
+            RemoveItemButton.Location = new Point(260, 321);
             RemoveItemButton.Margin = new Padding(4, 3, 4, 3);
             RemoveItemButton.Name = "RemoveItemButton";
             RemoveItemButton.Size = new Size(106, 40);
@@ -199,7 +199,7 @@
             CartListbox.Location = new Point(7, 84);
             CartListbox.Margin = new Padding(4, 3, 4, 3);
             CartListbox.Name = "CartListbox";
-            CartListbox.Size = new Size(472, 176);
+            CartListbox.Size = new Size(471, 176);
             CartListbox.TabIndex = 3;
             // 
             // CustomersCombobox
@@ -209,8 +209,9 @@
             CustomersCombobox.Location = new Point(88, 25);
             CustomersCombobox.Margin = new Padding(4, 3, 4, 3);
             CustomersCombobox.Name = "CustomersCombobox";
-            CustomersCombobox.Size = new Size(392, 23);
+            CustomersCombobox.Size = new Size(391, 23);
             CustomersCombobox.TabIndex = 10;
+            CustomersCombobox.SelectedIndexChanged += CustomersCombobox_SelectedIndexChanged;
             // 
             // CartCustomersTxt
             // 

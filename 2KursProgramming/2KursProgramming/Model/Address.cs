@@ -81,5 +81,9 @@ namespace _2KursProgramming.Model
             Building = building;
             Apartment = apartment;
         }
+        public override string ToString()
+        {
+            return $"Страна: {Country}, Город: {City}, Улица: {Street}, Дом: {Building}, Квартира: {Apartment}";
+        }
     }
 }

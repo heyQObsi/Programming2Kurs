@@ -85,13 +85,33 @@ namespace _2KursProgramming.View.Tabs
 
         private void CreateOrderButton_Click(object sender, EventArgs e)
         {
-
+            if (CartListbox.Items.Count > 0 && CustomersCombobox.Text != "")
+            {
+                List<Item> TestItemList = new List<Item>();
+                foreach (Item item in CurrentCustomer)
+                {
+                    TestItemList.Add(item);
+                }
+                Order NewOrder = new Order(((Customer)CustomersCombobox.SelectedItem).Address, TestItemList);
+                ((Customer)CustomersCombobox.SelectedItem).CartItems.Add(NewOrder);
+                CurrentCustomer.Clear();
+                PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
+                PriceTxt.Text = "0,00";
+            }
         }
         public void RefreshData()
         {
             CustomersCombobox.DataSource = CartCustomers;
+            CustomersCombobox.Text = "";
             CartItemListbox.DataSource = CartItems;
             CartListbox.DataSource = CurrentCustomer;
+        }
+
+        private void CustomersCombobox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CurrentCustomer.Clear();
+            PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
+            PriceTxt.Text = "0,00";
         }
     }
 }

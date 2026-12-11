@@ -110,43 +110,50 @@ namespace _2KursProgramming.View.Tabs
             OrderTable.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             OrderTable.Size = new Size(491, 541);
             OrderTable.TabIndex = 3;
+            OrderTable.SelectionChanged += OrderTable_SelectionChanged;
             // 
             // Column1
             // 
+            Column1.DataPropertyName = "Id";
             Column1.HeaderText = "Id";
-            Column1.Name = "Column1";
+            Column1.Name = "Column_ID";
             Column1.ReadOnly = true;
             // 
             // Column2
             // 
+            Column2.DataPropertyName = "OrderData";
             Column2.HeaderText = "Created";
-            Column2.Name = "Column2";
+            Column2.Name = "Column_Created";
             Column2.ReadOnly = true;
             // 
             // Column6
             // 
+            Column6.DataPropertyName = "Status";
             Column6.HeaderText = "Order Status";
-            Column6.Name = "Column6";
+            Column6.Name = "Column_Status";
             Column6.ReadOnly = true;
             // 
             // Column3
             // 
+            Column3.DataPropertyName = "Fullname";
             Column3.HeaderText = "Customer Full Name";
-            Column3.Name = "Column3";
+            Column3.Name = "Column_Fullname";
             Column3.ReadOnly = true;
             Column3.Width = 200;
             // 
             // Column4
             // 
+            Column4.DataPropertyName = "Address";
             Column4.HeaderText = "Delivery Address";
-            Column4.Name = "Column4";
+            Column4.Name = "Column_Address";
             Column4.ReadOnly = true;
             Column4.Width = 300;
             // 
             // Column5
             // 
+            Column5.DataPropertyName = "Amount";
             Column5.HeaderText = "Amount";
-            Column5.Name = "Column5";
+            Column5.Name = "Column_Amount";
             Column5.ReadOnly = true;
             // 
             // OrderTxt
@@ -165,12 +172,12 @@ namespace _2KursProgramming.View.Tabs
             PriceTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             PriceTxt.AutoSize = true;
             PriceTxt.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            PriceTxt.Location = new Point(444, 513);
+            PriceTxt.Location = new Point(474, 511);
             PriceTxt.Margin = new Padding(4, 0, 4, 0);
             PriceTxt.Name = "PriceTxt";
-            PriceTxt.Size = new Size(104, 25);
+            PriceTxt.Size = new Size(58, 25);
             PriceTxt.TabIndex = 22;
-            PriceTxt.Text = "4 999,90";
+            PriceTxt.Text = "0,00";
             PriceTxt.TextAlign = ContentAlignment.MiddleRight;
             // 
             // AmountTxt
@@ -178,7 +185,7 @@ namespace _2KursProgramming.View.Tabs
             AmountTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             AmountTxt.AutoSize = true;
             AmountTxt.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            AmountTxt.Location = new Point(494, 496);
+            AmountTxt.Location = new Point(477, 496);
             AmountTxt.Margin = new Padding(4, 0, 4, 0);
             AmountTxt.Name = "AmountTxt";
             AmountTxt.Size = new Size(53, 13);
@@ -193,7 +200,7 @@ namespace _2KursProgramming.View.Tabs
             OrderItemsListbox.Location = new Point(7, 302);
             OrderItemsListbox.Margin = new Padding(4, 3, 4, 3);
             OrderItemsListbox.Name = "OrderItemsListbox";
-            OrderItemsListbox.Size = new Size(547, 186);
+            OrderItemsListbox.Size = new Size(530, 186);
             OrderItemsListbox.TabIndex = 20;
             // 
             // OrderItemsTxt
@@ -209,11 +216,12 @@ namespace _2KursProgramming.View.Tabs
             // 
             // AddressControl
             // 
+            AddressControl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             AddressControl.BackColor = SystemColors.Window;
-            AddressControl.Location = new Point(7, 127);
+            AddressControl.Location = new Point(2, 125);
             AddressControl.Margin = new Padding(4, 3, 4, 3);
             AddressControl.Name = "AddressControl";
-            AddressControl.Size = new Size(551, 153);
+            AddressControl.Size = new Size(538, 153);
             AddressControl.TabIndex = 18;
             // 
             // StatusCombobox
@@ -224,6 +232,7 @@ namespace _2KursProgramming.View.Tabs
             StatusCombobox.Name = "StatusCombobox";
             StatusCombobox.Size = new Size(142, 23);
             StatusCombobox.TabIndex = 17;
+            StatusCombobox.SelectedValueChanged += StatusCombobox_SelectedValueChanged;
             // 
             // StatusTxt
             // 
@@ -250,6 +259,7 @@ namespace _2KursProgramming.View.Tabs
             CreatedTextbox.Location = new Point(76, 66);
             CreatedTextbox.Margin = new Padding(4, 3, 4, 3);
             CreatedTextbox.Name = "CreatedTextbox";
+            CreatedTextbox.ReadOnly = true;
             CreatedTextbox.Size = new Size(142, 23);
             CreatedTextbox.TabIndex = 14;
             // 
@@ -279,6 +289,7 @@ namespace _2KursProgramming.View.Tabs
             IdTextbox.Location = new Point(76, 36);
             IdTextbox.Margin = new Padding(4, 3, 4, 3);
             IdTextbox.Name = "IdTextbox";
+            IdTextbox.ReadOnly = true;
             IdTextbox.Size = new Size(142, 23);
             IdTextbox.TabIndex = 11;
             // 

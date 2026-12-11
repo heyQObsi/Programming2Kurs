@@ -8,6 +8,7 @@ namespace _2KursProgramming.Services
     {
         private static int ItemId = 0;
         private static int CustId = 0;
+        private static int OrderId = 0;
         public static int ItemGetNextId()
         {
             return ItemId++;
@@ -23,6 +24,14 @@ namespace _2KursProgramming.Services
         public static int CustGetCurrentId()
         {
             return CustId;
+        }
+        public static int OrderGetNextId()
+        {
+            return OrderId++;
+        }
+        public static int OrderGetCurrentId()
+        {
+            return OrderId;
         }
     }
 }
