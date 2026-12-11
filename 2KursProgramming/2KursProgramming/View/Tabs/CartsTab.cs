@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.Security.Policy;
 using System.Windows.Forms;
 
 namespace _2KursProgramming.View.Tabs
@@ -56,7 +57,7 @@ namespace _2KursProgramming.View.Tabs
                 {
                     PriceTxt.Location = new Point(PriceTxt.Location.X - (PriceTxt.Text.Length - Length) * 13, PriceTxt.Location.Y);
                 }
-                CartListbox.DataSource = CurrentCustomer;
+                ((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems = CurrentCustomer.ToList();
             }
         }
 
@@ -72,29 +73,27 @@ namespace _2KursProgramming.View.Tabs
                     PriceTxt.Location = new Point(PriceTxt.Location.X + (Length - PriceTxt.Text.Length) * 13, PriceTxt.Location.Y);
                 }
                 CurrentCustomer.Remove(Ash);
-                CartListbox.DataSource = CurrentCustomer;
+                ((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems = CurrentCustomer.ToList();
             }
         }
 
         private void ClearCartButton_Click(object sender, EventArgs e)
         {
             CurrentCustomer.Clear();
+            ((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems = CurrentCustomer.ToList();
             PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
             PriceTxt.Text = "0,00";
         }
 
         private void CreateOrderButton_Click(object sender, EventArgs e)
         {
-            if (CartListbox.Items.Count > 0 && CustomersCombobox.Text != "")
+            if (CartListbox.Items.Count > 0 && CustomersCombobox.SelectedItem is Customer customer)
             {
-                List<Item> TestItemList = new List<Item>();
-                foreach (Item item in CurrentCustomer)
-                {
-                    TestItemList.Add(item);
-                }
+                List<Item> TestItemList = new List<Item>(CurrentCustomer.ToList());
                 Order NewOrder = new Order(((Customer)CustomersCombobox.SelectedItem).Address, TestItemList);
                 ((Customer)CustomersCombobox.SelectedItem).CartItems.Add(NewOrder);
                 CurrentCustomer.Clear();
+                ((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems.Clear();
                 PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
                 PriceTxt.Text = "0,00";
             }
@@ -104,14 +103,35 @@ namespace _2KursProgramming.View.Tabs
             CustomersCombobox.DataSource = CartCustomers;
             CustomersCombobox.Text = "";
             CartItemListbox.DataSource = CartItems;
-            CartListbox.DataSource = CurrentCustomer;
+            //CartListbox.DataSource = CurrentCustomer;
         }
 
         private void CustomersCombobox_SelectedIndexChanged(object sender, EventArgs e)
         {
             CurrentCustomer.Clear();
-            PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
-            PriceTxt.Text = "0,00";
+            if (((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems.Count > 0)
+            {
+                foreach (Item item in ((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems)
+                {
+                    CurrentCustomer.Add(item);
+                }
+                int Length = PriceTxt.Text.Length;
+                PriceTxt.Text = ((Customer)CustomersCombobox.SelectedItem).CustomerCart.Amount.ToString() + ",0";
+                if (Length < PriceTxt.Text.Length)
+                {
+                    PriceTxt.Location = new Point(PriceTxt.Location.X - (PriceTxt.Text.Length - Length) * 13, PriceTxt.Location.Y);
+                }
+                else if (Length > PriceTxt.Text.Length)
+                {
+                    PriceTxt.Location = new Point(PriceTxt.Location.X + (Length - PriceTxt.Text.Length) * 13, PriceTxt.Location.Y);
+                }
+                RefreshData();
+            }
+            else
+            {
+                PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
+                PriceTxt.Text = "0,00";
+            }
         }
     }
 }

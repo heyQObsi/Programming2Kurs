@@ -36,5 +36,9 @@ namespace _2KursProgramming.Model
                 _cartitems = value;
             }
         }
+        public Cart()
+        {
+
+        }
     }
 }

@@ -21,8 +21,8 @@ namespace _2KursProgramming.Model
         /// Фактический адрес проживания клиента
         /// </summary>
         private Address? _address;
-        private Cart _cart;
-        private Order _order;
+        private Cart _cart = new Cart();
+        private Order _order = new Order();
         private List<Order> _cartitems = [];
         /// <summary>
         /// Возвращает и задаёт полное имя клиента. Длина имени не должна превыщать 200 символов.
@@ -46,6 +46,14 @@ namespace _2KursProgramming.Model
             set
             {
                 _address = value;
+            }
+        }
+        public Cart CustomerCart
+        {
+            get { return _cart; }
+            set
+            {
+                _cart = value;
             }
         }
         public List<Order> CartItems
