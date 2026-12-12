@@ -34,10 +34,12 @@
             AddCustButton = new Button();
             CustRemoveButton = new Button();
             RandCustButton = new Button();
+            CustEditButton = new Button();
             CustomersListbox = new ListBox();
             CustomersTxt = new Label();
             SelectedCustLayoutPanel = new TableLayoutPanel();
             SelectedCustPanel = new Panel();
+            PriorityCheckBox = new CheckBox();
             addressControl1 = new _2KursProgramming.View.Tabs.Controls.AddressControl();
             FullNameTextbox = new TextBox();
             CustIdTextbox = new TextBox();
@@ -45,7 +47,6 @@
             CustIdTxt = new Label();
             SelectedCustomerTxt = new Label();
             NoNamePanel = new Panel();
-            CustEditButton = new Button();
             CustMainLayoutPanel.SuspendLayout();
             CustomersPanel.SuspendLayout();
             CustButtonPanel.SuspendLayout();
@@ -132,6 +133,17 @@
             RandCustButton.UseVisualStyleBackColor = true;
             RandCustButton.Click += RandCustButton_Click;
             // 
+            // CustEditButton
+            // 
+            CustEditButton.Dock = DockStyle.Fill;
+            CustEditButton.Location = new Point(163, 3);
+            CustEditButton.Name = "CustEditButton";
+            CustEditButton.Size = new Size(74, 44);
+            CustEditButton.TabIndex = 3;
+            CustEditButton.Text = "Edit";
+            CustEditButton.UseVisualStyleBackColor = true;
+            CustEditButton.Click += CustEditButton_Click;
+            // 
             // CustomersListbox
             // 
             CustomersListbox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
@@ -172,6 +184,7 @@
             // 
             SelectedCustPanel.AllowDrop = true;
             SelectedCustPanel.BackColor = SystemColors.Window;
+            SelectedCustPanel.Controls.Add(PriorityCheckBox);
             SelectedCustPanel.Controls.Add(addressControl1);
             SelectedCustPanel.Controls.Add(FullNameTextbox);
             SelectedCustPanel.Controls.Add(CustIdTextbox);
@@ -184,11 +197,21 @@
             SelectedCustPanel.Size = new Size(456, 325);
             SelectedCustPanel.TabIndex = 0;
             // 
+            // PriorityCheckBox
+            // 
+            PriorityCheckBox.AutoSize = true;
+            PriorityCheckBox.Location = new Point(73, 92);
+            PriorityCheckBox.Name = "PriorityCheckBox";
+            PriorityCheckBox.Size = new Size(75, 19);
+            PriorityCheckBox.TabIndex = 6;
+            PriorityCheckBox.Text = "Is Priority";
+            PriorityCheckBox.UseVisualStyleBackColor = true;
+            // 
             // addressControl1
             // 
             addressControl1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             addressControl1.BackColor = SystemColors.Window;
-            addressControl1.Location = new Point(-3, 92);
+            addressControl1.Location = new Point(-3, 117);
             addressControl1.Name = "addressControl1";
             addressControl1.Size = new Size(459, 151);
             addressControl1.TabIndex = 0;
@@ -248,17 +271,6 @@
             NoNamePanel.Size = new Size(456, 244);
             NoNamePanel.TabIndex = 1;
             // 
-            // CustEditButton
-            // 
-            CustEditButton.Dock = DockStyle.Fill;
-            CustEditButton.Location = new Point(163, 3);
-            CustEditButton.Name = "CustEditButton";
-            CustEditButton.Size = new Size(74, 44);
-            CustEditButton.TabIndex = 3;
-            CustEditButton.Text = "Edit";
-            CustEditButton.UseVisualStyleBackColor = true;
-            CustEditButton.Click += CustEditButton_Click;
-            // 
             // CustomersTab
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -296,5 +308,6 @@
         private Button RandCustButton;
         private Controls.AddressControl addressControl1;
         private Button CustEditButton;
+        private CheckBox PriorityCheckBox;
     }
 }

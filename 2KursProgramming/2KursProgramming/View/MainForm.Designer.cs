@@ -35,13 +35,16 @@
             customersTab1 = new _2KursProgramming.View.Tabs.CustomersTab();
             CartsTab = new TabPage();
             cartsTab1 = new _2KursProgramming.View.Tabs.CartsTab();
-            tabPage1 = new TabPage();
+            OrdersTab = new TabPage();
             ordersTab1 = new _2KursProgramming.View.Tabs.OrdersTab();
+            PrioretyTab = new TabPage();
+            priorityOrdersTab1 = new _2KursProgramming.View.Tabs.Controls.PriorityOrdersTab();
             MainIcon.SuspendLayout();
             ItemTabPage.SuspendLayout();
             CustTabPage.SuspendLayout();
             CartsTab.SuspendLayout();
-            tabPage1.SuspendLayout();
+            OrdersTab.SuspendLayout();
+            PrioretyTab.SuspendLayout();
             SuspendLayout();
             // 
             // MainIcon
@@ -49,7 +52,8 @@
             MainIcon.Controls.Add(ItemTabPage);
             MainIcon.Controls.Add(CustTabPage);
             MainIcon.Controls.Add(CartsTab);
-            MainIcon.Controls.Add(tabPage1);
+            MainIcon.Controls.Add(OrdersTab);
+            MainIcon.Controls.Add(PrioretyTab);
             MainIcon.Dock = DockStyle.Fill;
             MainIcon.Location = new Point(0, 0);
             MainIcon.Name = "MainIcon";
@@ -117,16 +121,16 @@
             cartsTab1.Size = new Size(674, 567);
             cartsTab1.TabIndex = 0;
             // 
-            // tabPage1
+            // OrdersTab
             // 
-            tabPage1.Controls.Add(ordersTab1);
-            tabPage1.Location = new Point(4, 24);
-            tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(680, 573);
-            tabPage1.TabIndex = 3;
-            tabPage1.Text = "Orders";
-            tabPage1.UseVisualStyleBackColor = true;
+            OrdersTab.Controls.Add(ordersTab1);
+            OrdersTab.Location = new Point(4, 24);
+            OrdersTab.Name = "OrdersTab";
+            OrdersTab.Padding = new Padding(3);
+            OrdersTab.Size = new Size(680, 573);
+            OrdersTab.TabIndex = 3;
+            OrdersTab.Text = "Orders";
+            OrdersTab.UseVisualStyleBackColor = true;
             // 
             // ordersTab1
             // 
@@ -138,6 +142,25 @@
             ordersTab1.Name = "ordersTab1";
             ordersTab1.Size = new Size(674, 567);
             ordersTab1.TabIndex = 0;
+            // 
+            // PrioretyTab
+            // 
+            PrioretyTab.Controls.Add(priorityOrdersTab1);
+            PrioretyTab.Location = new Point(4, 24);
+            PrioretyTab.Name = "PrioretyTab";
+            PrioretyTab.Padding = new Padding(3);
+            PrioretyTab.Size = new Size(680, 573);
+            PrioretyTab.TabIndex = 4;
+            PrioretyTab.Text = "Priorety";
+            PrioretyTab.UseVisualStyleBackColor = true;
+            // 
+            // priorityOrdersTab1
+            // 
+            priorityOrdersTab1.Dock = DockStyle.Fill;
+            priorityOrdersTab1.Location = new Point(3, 3);
+            priorityOrdersTab1.Name = "priorityOrdersTab1";
+            priorityOrdersTab1.Size = new Size(674, 567);
+            priorityOrdersTab1.TabIndex = 0;
             // 
             // MainForm
             // 
@@ -151,8 +174,9 @@
             ItemTabPage.ResumeLayout(false);
             CustTabPage.ResumeLayout(false);
             CartsTab.ResumeLayout(false);
-            tabPage1.ResumeLayout(false);
-            tabPage1.PerformLayout();
+            OrdersTab.ResumeLayout(false);
+            OrdersTab.PerformLayout();
+            PrioretyTab.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -165,7 +189,9 @@
         private View.Tabs.CustomersTab customersTab1;
         private TabPage CartsTab;
         private View.Tabs.CartsTab cartsTab1;
-        private TabPage tabPage1;
+        private TabPage OrdersTab;
         private View.Tabs.OrdersTab ordersTab1;
+        private TabPage PrioretyTab;
+        private View.Tabs.Controls.PriorityOrdersTab priorityOrdersTab1;
     }
 }

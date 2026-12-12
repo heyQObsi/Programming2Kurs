@@ -62,7 +62,13 @@ namespace _2KursProgramming.Model
                 _cost = value;
             }
         }
+        /// <summary>
+        /// Возвращает уникальный идентификатор товара.
+        /// </summary>
         public int Id => _id;
+        /// <summary>
+        /// Возвращает или задаёт категорию, к которой относится товар.
+        /// </summary>
         public Category Category
         {
             get;
@@ -83,6 +89,10 @@ namespace _2KursProgramming.Model
             _id = IdGenerator.ItemGetNextId();
             Category = category;
         }
+        /// <summary>
+        /// Возвращает строковое представление товара с его основными характеристиками.
+        /// </summary>
+        /// <returns>Строка с идентификатором, стоимостью, названием и описанием товара.</returns>
         public override string ToString()
         {
             // Возвращаем строку в том виде, в каком хотим видеть её в Листбоксе
