@@ -24,7 +24,7 @@ namespace _2KursProgramming.View.Tabs
         {
             InitializeComponent();
             ItemsListbox.DataSource = items;
-            IdItemTextbox.Text = IdGenerator.ItemGetCurrentId().ToString();
+            IdItemTextbox.Text = IdGenerator.GetCurrentId().ToString();
             CategoryCombobox.DataSource = Enum.GetValues(typeof(Category));
         }
         /// <summary>
@@ -81,7 +81,7 @@ namespace _2KursProgramming.View.Tabs
                     throw new ArgumentException($"Cost должен содержать только числа");
                 }
                 // Обновление отображаемого идентификатора для следующего товара.
-                IdItemTextbox.Text = IdGenerator.ItemGetCurrentId().ToString();
+                IdItemTextbox.Text = IdGenerator.GetCurrentId().ToString();
             }
             catch (ArgumentException Ex)
             {
@@ -130,7 +130,7 @@ namespace _2KursProgramming.View.Tabs
             Item product = new Item(FactoryTuple.Item1, FactoryTuple.Item2, FactoryTuple.Item3, FactoryTuple.Item4);
             items.Add(product);
             // Обновление отображаемого идентификатора для следующего товара.
-            IdItemTextbox.Text = IdGenerator.ItemGetCurrentId().ToString();
+            IdItemTextbox.Text = IdGenerator.GetCurrentId().ToString();
         }
         /// <summary>
         /// Обрабатывает изменение стоимости товара и изменяет цвет поля в зависимости от корректности значения.

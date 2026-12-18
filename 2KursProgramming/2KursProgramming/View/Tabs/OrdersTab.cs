@@ -113,7 +113,21 @@ namespace _2KursProgramming.View.Tabs
                 // Отображение адреса доставки выбранного заказа.
                 AddressControl.AddressSetter(((Address)selectedRow.Cells["Column_Address"].Value).Index, ((Address)selectedRow.Cells["Column_Address"].Value).Country, ((Address)selectedRow.Cells["Column_Address"].Value).City, ((Address)selectedRow.Cells["Column_Address"].Value).Street, ((Address)selectedRow.Cells["Column_Address"].Value).Building, ((Address)selectedRow.Cells["Column_Address"].Value).Apartment);
                 // Отображение списка товаров, входящих в заказ.
-                OrderItemsListbox.DataSource = OrderOrders[(int)selectedRow.Cells["Column_ID"].Value].OrderItemList;
+                // Получаем ID выбранного заказа
+                int selectedOrderId = Convert.ToInt32(selectedRow.Cells["Column_ID"].Value);
+
+                // Ищем заказ с соответствующим ID
+                Order selectedOrder = OrderOrders.FirstOrDefault(order => order.OrderId == selectedOrderId);
+
+                // Проверяем, удалось ли найти заказ
+                if (selectedOrder != null)
+                {
+                    OrderItemsListbox.DataSource = selectedOrder.OrderItemList;
+                }
+                else
+                {
+                    OrderItemsListbox.DataSource = null;
+                }
                 // Поиск объекта заказа по его идентификатору и установка его в качестве выбранного.
                 int id = (int)selectedRow.Cells["Column_ID"].Value;
                 Order order = OrderOrders.FirstOrDefault(o => o.OrderId == id);

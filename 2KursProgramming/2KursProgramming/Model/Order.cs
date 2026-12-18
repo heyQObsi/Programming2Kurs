@@ -71,7 +71,7 @@ namespace _2KursProgramming.Model
         public Order(Address address, List<Item> items)
         {
             // Получение следующего свободного идентификатора заказа.
-            _id = IdGenerator.OrderGetNextId();
+            _id = IdGenerator.GetNextId();
             // Сохранение текущей даты и времени создания заказа.
             _data = DateTime.Now.ToString();
             // Установка адреса доставки и копирование списка товаров.

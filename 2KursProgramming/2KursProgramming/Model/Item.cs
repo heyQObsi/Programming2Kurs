@@ -86,7 +86,7 @@ namespace _2KursProgramming.Model
             Name = name;
             Info = info;
             Cost = cost;
-            _id = IdGenerator.ItemGetNextId();
+            _id = IdGenerator.GetNextId();
             Category = category;
         }
         /// <summary>

@@ -109,7 +109,7 @@ namespace _2KursProgramming.Model
         {
             Fullname = fullname;
             Address = address;
-            _id = IdGenerator.CustGetNextId();
+            _id = IdGenerator.GetNextId();
         }
         /// <summary>
         /// Создаёт клиента с указанными личными данными и списком заказов.
@@ -122,7 +122,7 @@ namespace _2KursProgramming.Model
         {
             Fullname = fullname;
             Address = address;
-            _id = IdGenerator.CustGetNextId();
+            _id = IdGenerator.GetNextId();
             CartItems = cartitems;
         }
         /// <summary>

@@ -37,7 +37,7 @@ namespace _2KursProgramming.View.Tabs
         {
             InitializeComponent();
             CustomersListbox.DataSource = customers;
-            CustIdTextbox.Text = IdGenerator.CustGetCurrentId().ToString();
+            CustIdTextbox.Text = IdGenerator.GetCurrentId().ToString();
         }
         /// <summary>
         /// Список покупателей, отображаемый в ListBox.
@@ -73,7 +73,7 @@ namespace _2KursProgramming.View.Tabs
                 // Добавление покупателя в общий список.
                 customers.Add(template_customer);
                 // Обновление отображаемого идентификатора для следующего покупателя.
-                CustIdTextbox.Text = IdGenerator.CustGetCurrentId().ToString();
+                CustIdTextbox.Text = IdGenerator.GetCurrentId().ToString();
             }
             catch (ArgumentException Ex)
             {
@@ -109,7 +109,7 @@ namespace _2KursProgramming.View.Tabs
             Customer template_customer = new Customer(RandomCustomer[0], _address);
             customers.Add(template_customer);
             // Обновление отображаемого идентификатора для следующего покупателя.
-            CustIdTextbox.Text = IdGenerator.CustGetCurrentId().ToString();
+            CustIdTextbox.Text = IdGenerator.GetCurrentId().ToString();
         }
         /// <summary>
         /// Обрабатывает изменение текста в поле ФИО и изменяет цвет фона в зависимости от длины введённой строки.
