@@ -33,6 +33,12 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             AddToCartButton = new Button();
             CartItemListbox = new ListBox();
+            DiscountAmountNumberTxt = new Label();
+            DiscountAmountTxt = new Label();
+            TotalNumberTxt = new Label();
+            TotalTxt = new Label();
+            CartDiscountsLabel = new Label();
+            DiscountCheckedListBox = new CheckedListBox();
             ClearCartButton = new Button();
             PriceTxt = new Label();
             AmountTxt = new Label();
@@ -66,6 +72,12 @@
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.BackColor = Color.White;
+            splitContainer1.Panel2.Controls.Add(DiscountAmountNumberTxt);
+            splitContainer1.Panel2.Controls.Add(DiscountAmountTxt);
+            splitContainer1.Panel2.Controls.Add(TotalNumberTxt);
+            splitContainer1.Panel2.Controls.Add(TotalTxt);
+            splitContainer1.Panel2.Controls.Add(CartDiscountsLabel);
+            splitContainer1.Panel2.Controls.Add(DiscountCheckedListBox);
             splitContainer1.Panel2.Controls.Add(ClearCartButton);
             splitContainer1.Panel2.Controls.Add(PriceTxt);
             splitContainer1.Panel2.Controls.Add(AmountTxt);
@@ -130,11 +142,78 @@
             CartItemListbox.Name = "CartItemListbox";
             CartItemListbox.Size = new Size(340, 500);
             CartItemListbox.TabIndex = 0;
+            CartItemListbox.SelectedIndexChanged += CartItemListbox_SelectedIndexChanged;
+            // 
+            // DiscountAmountNumberTxt
+            // 
+            DiscountAmountNumberTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            DiscountAmountNumberTxt.AutoSize = true;
+            DiscountAmountNumberTxt.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            DiscountAmountNumberTxt.Location = new Point(467, 377);
+            DiscountAmountNumberTxt.Name = "DiscountAmountNumberTxt";
+            DiscountAmountNumberTxt.Size = new Size(25, 25);
+            DiscountAmountNumberTxt.TabIndex = 21;
+            DiscountAmountNumberTxt.Text = "0";
+            // 
+            // DiscountAmountTxt
+            // 
+            DiscountAmountTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            DiscountAmountTxt.AutoSize = true;
+            DiscountAmountTxt.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            DiscountAmountTxt.Location = new Point(386, 353);
+            DiscountAmountTxt.Name = "DiscountAmountTxt";
+            DiscountAmountTxt.Size = new Size(107, 15);
+            DiscountAmountTxt.TabIndex = 20;
+            DiscountAmountTxt.Text = "Discount Amount:";
+            // 
+            // TotalNumberTxt
+            // 
+            TotalNumberTxt.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            TotalNumberTxt.AutoSize = true;
+            TotalNumberTxt.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            TotalNumberTxt.Location = new Point(467, 543);
+            TotalNumberTxt.Name = "TotalNumberTxt";
+            TotalNumberTxt.Size = new Size(25, 25);
+            TotalNumberTxt.TabIndex = 19;
+            TotalNumberTxt.Text = "0";
+            // 
+            // TotalTxt
+            // 
+            TotalTxt.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            TotalTxt.AutoSize = true;
+            TotalTxt.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            TotalTxt.Location = new Point(446, 527);
+            TotalTxt.Name = "TotalTxt";
+            TotalTxt.Size = new Size(46, 15);
+            TotalTxt.TabIndex = 18;
+            TotalTxt.Text = "TOTAL:";
+            // 
+            // CartDiscountsLabel
+            // 
+            CartDiscountsLabel.AutoSize = true;
+            CartDiscountsLabel.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            CartDiscountsLabel.Location = new Point(7, 337);
+            CartDiscountsLabel.Margin = new Padding(4, 0, 4, 0);
+            CartDiscountsLabel.Name = "CartDiscountsLabel";
+            CartDiscountsLabel.Size = new Size(67, 13);
+            CartDiscountsLabel.TabIndex = 17;
+            CartDiscountsLabel.Text = "Discounts:";
+            // 
+            // DiscountCheckedListBox
+            // 
+            DiscountCheckedListBox.BorderStyle = BorderStyle.None;
+            DiscountCheckedListBox.CheckOnClick = true;
+            DiscountCheckedListBox.FormattingEnabled = true;
+            DiscountCheckedListBox.Location = new Point(7, 353);
+            DiscountCheckedListBox.Name = "DiscountCheckedListBox";
+            DiscountCheckedListBox.Size = new Size(245, 90);
+            DiscountCheckedListBox.TabIndex = 16;
+            DiscountCheckedListBox.ItemCheck += DiscountCheckedListBox_ItemCheck;
             // 
             // ClearCartButton
             // 
             ClearCartButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            ClearCartButton.Location = new Point(373, 321);
+            ClearCartButton.Location = new Point(392, 284);
             ClearCartButton.Margin = new Padding(4, 3, 4, 3);
             ClearCartButton.Name = "ClearCartButton";
             ClearCartButton.Size = new Size(106, 40);
@@ -148,7 +227,7 @@
             PriceTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             PriceTxt.AutoSize = true;
             PriceTxt.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            PriceTxt.Location = new Point(417, 287);
+            PriceTxt.Location = new Point(436, 250);
             PriceTxt.Margin = new Padding(4, 0, 4, 0);
             PriceTxt.Name = "PriceTxt";
             PriceTxt.Size = new Size(58, 25);
@@ -161,7 +240,7 @@
             AmountTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             AmountTxt.AutoSize = true;
             AmountTxt.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            AmountTxt.Location = new Point(420, 269);
+            AmountTxt.Location = new Point(439, 232);
             AmountTxt.Margin = new Padding(4, 0, 4, 0);
             AmountTxt.Name = "AmountTxt";
             AmountTxt.Size = new Size(53, 13);
@@ -170,7 +249,7 @@
             // 
             // CreateOrderButton
             // 
-            CreateOrderButton.Location = new Point(7, 321);
+            CreateOrderButton.Location = new Point(7, 284);
             CreateOrderButton.Margin = new Padding(4, 3, 4, 3);
             CreateOrderButton.Name = "CreateOrderButton";
             CreateOrderButton.Size = new Size(106, 40);
@@ -182,7 +261,7 @@
             // RemoveItemButton
             // 
             RemoveItemButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            RemoveItemButton.Location = new Point(260, 321);
+            RemoveItemButton.Location = new Point(279, 284);
             RemoveItemButton.Margin = new Padding(4, 3, 4, 3);
             RemoveItemButton.Name = "RemoveItemButton";
             RemoveItemButton.Size = new Size(106, 40);
@@ -199,7 +278,7 @@
             CartListbox.Location = new Point(7, 84);
             CartListbox.Margin = new Padding(4, 3, 4, 3);
             CartListbox.Name = "CartListbox";
-            CartListbox.Size = new Size(471, 176);
+            CartListbox.Size = new Size(491, 142);
             CartListbox.TabIndex = 3;
             // 
             // CustomersCombobox
@@ -209,7 +288,7 @@
             CustomersCombobox.Location = new Point(88, 25);
             CustomersCombobox.Margin = new Padding(4, 3, 4, 3);
             CustomersCombobox.Name = "CustomersCombobox";
-            CustomersCombobox.Size = new Size(391, 23);
+            CustomersCombobox.Size = new Size(410, 23);
             CustomersCombobox.TabIndex = 10;
             CustomersCombobox.SelectedIndexChanged += CustomersCombobox_SelectedIndexChanged;
             // 
@@ -268,5 +347,11 @@
         private Button CreateOrderButton;
         private Button RemoveItemButton;
         private ListBox CartListbox;
+        private Label CartDiscountsLabel;
+        private CheckedListBox DiscountCheckedListBox;
+        private Label DiscountAmountNumberTxt;
+        private Label DiscountAmountTxt;
+        private Label TotalNumberTxt;
+        private Label TotalTxt;
     }
 }

@@ -1,10 +1,10 @@
-﻿using _2KursProgramming.Services;
+﻿using _2KursProgramming.Model.Enums;
 using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace _2KursProgramming.Model
+namespace _2KursProgramming.Model.Orders
 {
     class PriorityOrder : Order
     {
@@ -22,18 +22,15 @@ namespace _2KursProgramming.Model
         /// </summary>
         /// <param name="address">Адрес доставки заказа.</param>
         /// <param name="items">Список товаров, входящих в заказ.</param>
-        public PriorityOrder(Address address, List<Item> items) : base(address, items)
+        public PriorityOrder(Address address, List<Item> items, double totalcolumn) : base(address, items, totalcolumn)
         {
             // Установка адреса доставки и копирование списка товаров.
             OrderAddress = address;
             OrderItemList = new List<Item>(items);
             // Установка начального статуса приоритетного заказа.
             OrderStatus = OrderStatus.New;
+            TotalColumnCost = totalcolumn;
             // Расчёт общей стоимости заказа путём суммирования стоимости всех товаров.
-            foreach (Item item in OrderItemList)
-            {
-                TotalyCost += item.Cost;
-            }
         }
     }
 }

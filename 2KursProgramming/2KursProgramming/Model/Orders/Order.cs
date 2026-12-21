@@ -1,11 +1,12 @@
-﻿using _2KursProgramming.Services;
+﻿using _2KursProgramming.Model.Enums;
+using _2KursProgramming.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
-namespace _2KursProgramming.Model
+namespace _2KursProgramming.Model.Orders
 {
     public class Order
     {
@@ -33,6 +34,7 @@ namespace _2KursProgramming.Model
         /// Общая стоимость всех товаров в заказе.
         /// </summary>
         private double _totalycost = 0;
+        private double _total = 0;
         /// <summary>
         /// Возвращает уникальный идентификатор заказа.
         /// </summary>
@@ -57,6 +59,7 @@ namespace _2KursProgramming.Model
         /// Возвращает или задаёт общую стоимость заказа.
         /// </summary>
         public double TotalyCost { get { return _totalycost; } set { _totalycost = value; } }
+        public double TotalColumnCost { get { return _total; } set { _total = value; } }
         /// <summary>
         /// Создаёт пустой объект заказа.
         /// </summary>
@@ -68,7 +71,7 @@ namespace _2KursProgramming.Model
         /// </summary>
         /// <param name="address">Адрес доставки заказа.</param>
         /// <param name="items">Список товаров, добавляемых в заказ.</param>
-        public Order(Address address, List<Item> items)
+        public Order(Address address, List<Item> items, double totalcolumn)
         {
             // Получение следующего свободного идентификатора заказа.
             _id = IdGenerator.GetNextId();
@@ -79,6 +82,7 @@ namespace _2KursProgramming.Model
             // Установка начального статуса заказа.
             OrderItemList = new List<Item>(items);
             OrderStatus = OrderStatus.New;
+            TotalColumnCost = totalcolumn;
             // Расчёт общей стоимости заказа путём суммирования стоимости всех товаров.
             foreach (Item item in OrderItemList)
             {

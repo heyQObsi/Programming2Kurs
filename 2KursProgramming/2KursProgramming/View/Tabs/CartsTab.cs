@@ -1,4 +1,6 @@
 ﻿using _2KursProgramming.Model;
+using _2KursProgramming.Model.Orders;
+using _2KursProgramming.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -85,6 +87,7 @@ namespace _2KursProgramming.View.Tabs
                 }
                 // Сохранение актуального состава корзины в объекте выбранного покупателя.
                 ((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems = CurrentCustomer.ToList();
+                CalculateDiscount();
             }
         }
         /// <summary>
@@ -108,6 +111,7 @@ namespace _2KursProgramming.View.Tabs
                 CurrentCustomer.Remove(SelectedItem);
                 // Сохранение обновлённого состава корзины в объекте выбранного покупателя.
                 ((Customer)CustomersCombobox.SelectedItem).CustomerCart.CartItems = CurrentCustomer.ToList();
+                CalculateDiscount();
             }
         }
         /// <summary>
@@ -121,6 +125,7 @@ namespace _2KursProgramming.View.Tabs
             // Возврат текстового поля цены в исходное положение и сброс отображаемой суммы.
             PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
             PriceTxt.Text = "0,00";
+            CalculateDiscount();
         }
         /// <summary>
         /// Обрабатывает нажатие кнопки создания заказа на основе содержимого корзины выбранного покупателя.
@@ -131,15 +136,26 @@ namespace _2KursProgramming.View.Tabs
             {
                 // Создание отдельного списка товаров для передачи в новый заказ.
                 List<Item> TestItemList = new List<Item>(CurrentCustomer.ToList());
+                List<IDiscount> discount = DiscountCheckedListBox.CheckedItems.Cast<IDiscount>().ToList();
+                double initialPrice = double.Parse(PriceTxt.Text);
+                double TotalCost = initialPrice - discount.Sum(d => d.Calculate(CartListbox.Items.Cast<Item>().ToList()));
                 // Создание приоритетного или обычного заказа в зависимости от типа покупателя.
                 if (customer.IsPriorety == true)
                 {
-                    PriorityOrder NewOrder = new PriorityOrder(((Customer)CustomersCombobox.SelectedItem).Address, TestItemList);
+                    foreach (IDiscount numberedDiscount in discount)
+                    {
+                        numberedDiscount.Apply(CartListbox.Items.Cast<Item>().ToList());
+                    }
+                    PriorityOrder NewOrder = new PriorityOrder(((Customer)CustomersCombobox.SelectedItem).Address, TestItemList, TotalCost);
                     ((Customer)CustomersCombobox.SelectedItem).CartItems.Add(NewOrder);
                 }
                 else
                 {
-                    Order NewOrder = new Order(((Customer)CustomersCombobox.SelectedItem).Address, TestItemList);
+                    foreach (IDiscount numberedDiscount in discount)
+                    {
+                        numberedDiscount.Apply(CartListbox.Items.Cast<Item>().ToList());
+                    }
+                    Order NewOrder = new Order(((Customer)CustomersCombobox.SelectedItem).Address, TestItemList, TotalCost);
                     ((Customer)CustomersCombobox.SelectedItem).CartItems.Add(NewOrder);
                 }
                 // Очистка текущей корзины и сохранённого списка товаров покупателя.
@@ -148,6 +164,10 @@ namespace _2KursProgramming.View.Tabs
                 // Сброс отображаемой стоимости и возвращение текстового поля в исходное положение.
                 PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
                 PriceTxt.Text = "0,00";
+                foreach (IDiscount numberedDiscount in customer.Discounts)
+                {
+                    numberedDiscount.Update(TestItemList);
+                }
             }
         }
         /// <summary>
@@ -194,6 +214,63 @@ namespace _2KursProgramming.View.Tabs
                 PriceTxt.Location = new Point(PriceTxt.Location.X + (PriceTxt.Text.Length - 4) * 13, PriceTxt.Location.Y);
                 PriceTxt.Text = "0,00";
             }
+            if ((Customer)CustomersCombobox.SelectedItem != null)
+            {
+                ((ListBox)DiscountCheckedListBox).DataSource = ((Customer)CustomersCombobox.SelectedItem)?.Discounts;
+                ((ListBox)DiscountCheckedListBox).DisplayMember = "Info";
+            }
+            for (int i = 0; i < DiscountCheckedListBox.Items.Count; i++)
+            {
+                DiscountCheckedListBox.SetItemChecked(i, true);
+            }
+            CalculateDiscount();
+        }
+
+        private void CartItemListbox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            //((ListBox)DiscountCheckedListBox).DataSource = 
+        }
+        private void CalculateDiscount(int changedIndex = -1, CheckState? newState = null)
+        {
+            double Skidka = 0;
+            int TotalLength = TotalNumberTxt.Text.Length;
+            int DiscountLength = DiscountAmountNumberTxt.Text.Length;
+            List<IDiscount> discount = DiscountCheckedListBox.CheckedItems.Cast<IDiscount>().ToList();
+            if (changedIndex >= 0)
+            {
+                IDiscount changedDiscount = (IDiscount)DiscountCheckedListBox.Items[changedIndex];
+                if (newState == CheckState.Checked)
+                    discount.Add(changedDiscount);
+                else
+                    discount.Remove(changedDiscount);
+            }
+            foreach (IDiscount numberedDiscount in discount)
+            {
+                Skidka += numberedDiscount.Calculate(CartListbox.Items.Cast<Item>().ToList());
+            }
+            DiscountAmountNumberTxt.Text = Skidka.ToString();
+            TotalNumberTxt.Text = (double.Parse(PriceTxt.Text) - Skidka).ToString();
+            if (DiscountLength < DiscountAmountNumberTxt.Text.Length)
+            {
+                DiscountAmountNumberTxt.Location = new Point(DiscountAmountNumberTxt.Location.X - (DiscountAmountNumberTxt.Text.Length - DiscountLength) * 12, DiscountAmountNumberTxt.Location.Y);
+            }
+            else if (DiscountLength > DiscountAmountNumberTxt.Text.Length)
+            {
+                DiscountAmountNumberTxt.Location = new Point(DiscountAmountNumberTxt.Location.X + (DiscountLength - DiscountAmountNumberTxt.Text.Length) * 12, DiscountAmountNumberTxt.Location.Y);
+            }
+            if (TotalLength < TotalNumberTxt.Text.Length)
+            {
+                TotalNumberTxt.Location = new Point(TotalNumberTxt.Location.X - (TotalNumberTxt.Text.Length - TotalLength) * 12, TotalNumberTxt.Location.Y);
+            }
+            else if (TotalLength > TotalNumberTxt.Text.Length)
+            {
+                TotalNumberTxt.Location = new Point(TotalNumberTxt.Location.X + (TotalLength - TotalNumberTxt.Text.Length) * 12, TotalNumberTxt.Location.Y);
+            }
+        }
+
+        private void DiscountCheckedListBox_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            CalculateDiscount(e.Index, e.NewValue);
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using _2KursProgramming.Model;
-using _2KursProgramming.Services;
+using _2KursProgramming.Model.Enums;
+using _2KursProgramming.Model.Orders;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -53,7 +54,7 @@ namespace _2KursProgramming.View.Tabs
                     foreach (Order order in customer.CartItems)
                     {
                         OrderOrders.Add(order);
-                        OrderTable.Rows.Add(order.OrderId, order.OrderData, order.OrderStatus, customer.Fullname, order.OrderAddress, order.TotalyCost);
+                        OrderTable.Rows.Add(order.OrderId, order.OrderData, order.OrderStatus, customer.Fullname, order.OrderAddress, order.TotalyCost, order.TotalColumnCost);
                     }
                 }
             }
@@ -84,7 +85,7 @@ namespace _2KursProgramming.View.Tabs
                     foreach (Order order in customer.CartItems)
                     {
                         OrderOrders.Add(order);
-                        OrderTable.Rows.Add(order.OrderId, order.OrderData, order.OrderStatus, customer.Fullname, order.OrderAddress, order.TotalyCost);
+                        OrderTable.Rows.Add(order.OrderId, order.OrderData, order.OrderStatus, customer.Fullname, order.OrderAddress, order.TotalyCost, order.TotalColumnCost);
                     }
                 }
             }

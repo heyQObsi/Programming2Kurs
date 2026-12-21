@@ -7,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using _2KursProgramming.Model.Enums;
 
 namespace _2KursProgramming.View.Tabs.Controls
 {

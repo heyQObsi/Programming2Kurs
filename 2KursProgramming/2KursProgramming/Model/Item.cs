@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Reflection.Emit;
 using System.Text;
+using _2KursProgramming.Model.Enums;
 using _2KursProgramming.Services;
 
 namespace _2KursProgramming.Model

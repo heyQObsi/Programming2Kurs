@@ -1,4 +1,5 @@
-﻿using _2KursProgramming.Model;
+﻿using _2KursProgramming.Model.Discounts;
+using _2KursProgramming.Model.Orders;
 using _2KursProgramming.Services;
 using System;
 using System.Collections.Generic;
@@ -37,6 +38,7 @@ namespace _2KursProgramming.Model
         /// Признак наличия у клиента приоритетного обслуживания.
         /// </summary>
         private bool _ispriorety = false;
+        private List<IDiscount> _discounts = [];
         /// <summary>
         /// Возвращает и задаёт полное имя клиента. Длина имени не должна превыщать 200 символов.
         /// </summary>
@@ -96,6 +98,11 @@ namespace _2KursProgramming.Model
             get => _ispriorety;
             set => _ispriorety = value;
         }
+        public List<IDiscount> Discounts
+        {
+            get => _discounts;
+            set => _discounts = value;
+        }
         /// <summary>
         /// Создаёт пустой объект клиента.
         /// </summary>
@@ -110,6 +117,7 @@ namespace _2KursProgramming.Model
             Fullname = fullname;
             Address = address;
             _id = IdGenerator.GetNextId();
+            Discounts.Add(new PointsDiscount());
         }
         /// <summary>
         /// Создаёт клиента с указанными личными данными и списком заказов.
@@ -124,6 +132,7 @@ namespace _2KursProgramming.Model
             Address = address;
             _id = IdGenerator.GetNextId();
             CartItems = cartitems;
+            Discounts.Add(new PointsDiscount());
         }
         /// <summary>
         /// Возвращает строковое представление клиента с информацией,

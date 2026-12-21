@@ -47,11 +47,16 @@
             CustIdTxt = new Label();
             SelectedCustomerTxt = new Label();
             NoNamePanel = new Panel();
+            DiscountRemoveButton = new Button();
+            DiscountAddButton = new Button();
+            DiscountListbox = new ListBox();
+            DiscountLabel = new Label();
             CustMainLayoutPanel.SuspendLayout();
             CustomersPanel.SuspendLayout();
             CustButtonPanel.SuspendLayout();
             SelectedCustLayoutPanel.SuspendLayout();
             SelectedCustPanel.SuspendLayout();
+            NoNamePanel.SuspendLayout();
             SuspendLayout();
             // 
             // CustMainLayoutPanel
@@ -175,8 +180,8 @@
             SelectedCustLayoutPanel.Location = new Point(335, 3);
             SelectedCustLayoutPanel.Name = "SelectedCustLayoutPanel";
             SelectedCustLayoutPanel.RowCount = 2;
-            SelectedCustLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 56.97074F));
-            SelectedCustLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 43.02926F));
+            SelectedCustLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 47.16007F));
+            SelectedCustLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 52.83993F));
             SelectedCustLayoutPanel.Size = new Size(462, 581);
             SelectedCustLayoutPanel.TabIndex = 3;
             // 
@@ -194,7 +199,7 @@
             SelectedCustPanel.Dock = DockStyle.Fill;
             SelectedCustPanel.Location = new Point(3, 3);
             SelectedCustPanel.Name = "SelectedCustPanel";
-            SelectedCustPanel.Size = new Size(456, 325);
+            SelectedCustPanel.Size = new Size(456, 268);
             SelectedCustPanel.TabIndex = 0;
             // 
             // PriorityCheckBox
@@ -265,11 +270,60 @@
             // NoNamePanel
             // 
             NoNamePanel.BackColor = SystemColors.Window;
+            NoNamePanel.Controls.Add(DiscountRemoveButton);
+            NoNamePanel.Controls.Add(DiscountAddButton);
+            NoNamePanel.Controls.Add(DiscountListbox);
+            NoNamePanel.Controls.Add(DiscountLabel);
             NoNamePanel.Dock = DockStyle.Fill;
-            NoNamePanel.Location = new Point(3, 334);
+            NoNamePanel.Location = new Point(3, 277);
             NoNamePanel.Name = "NoNamePanel";
-            NoNamePanel.Size = new Size(456, 244);
+            NoNamePanel.Size = new Size(456, 301);
             NoNamePanel.TabIndex = 1;
+            // 
+            // DiscountRemoveButton
+            // 
+            DiscountRemoveButton.Location = new Point(354, 74);
+            DiscountRemoveButton.MaximumSize = new Size(99, 41);
+            DiscountRemoveButton.MinimumSize = new Size(99, 41);
+            DiscountRemoveButton.Name = "DiscountRemoveButton";
+            DiscountRemoveButton.Size = new Size(99, 41);
+            DiscountRemoveButton.TabIndex = 3;
+            DiscountRemoveButton.Text = "Remove";
+            DiscountRemoveButton.UseVisualStyleBackColor = true;
+            DiscountRemoveButton.Click += DiscountRemoveButton_Click;
+            // 
+            // DiscountAddButton
+            // 
+            DiscountAddButton.Location = new Point(354, 27);
+            DiscountAddButton.MaximumSize = new Size(99, 41);
+            DiscountAddButton.MinimumSize = new Size(99, 41);
+            DiscountAddButton.Name = "DiscountAddButton";
+            DiscountAddButton.Size = new Size(99, 41);
+            DiscountAddButton.TabIndex = 2;
+            DiscountAddButton.Text = "Add";
+            DiscountAddButton.UseVisualStyleBackColor = true;
+            DiscountAddButton.Click += DiscountAddButton_Click;
+            // 
+            // DiscountListbox
+            // 
+            DiscountListbox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            DiscountListbox.FormattingEnabled = true;
+            DiscountListbox.Location = new Point(3, 27);
+            DiscountListbox.MaximumSize = new Size(347, 94);
+            DiscountListbox.MinimumSize = new Size(347, 94);
+            DiscountListbox.Name = "DiscountListbox";
+            DiscountListbox.Size = new Size(347, 94);
+            DiscountListbox.TabIndex = 1;
+            // 
+            // DiscountLabel
+            // 
+            DiscountLabel.AutoSize = true;
+            DiscountLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            DiscountLabel.Location = new Point(-3, 9);
+            DiscountLabel.Name = "DiscountLabel";
+            DiscountLabel.Size = new Size(61, 15);
+            DiscountLabel.TabIndex = 0;
+            DiscountLabel.Text = "Discounts";
             // 
             // CustomersTab
             // 
@@ -285,6 +339,8 @@
             SelectedCustLayoutPanel.ResumeLayout(false);
             SelectedCustPanel.ResumeLayout(false);
             SelectedCustPanel.PerformLayout();
+            NoNamePanel.ResumeLayout(false);
+            NoNamePanel.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -309,5 +365,9 @@
         private Controls.AddressControl addressControl1;
         private Button CustEditButton;
         private CheckBox PriorityCheckBox;
+        private Button DiscountRemoveButton;
+        private Button DiscountAddButton;
+        private ListBox DiscountListbox;
+        private Label DiscountLabel;
     }
 }

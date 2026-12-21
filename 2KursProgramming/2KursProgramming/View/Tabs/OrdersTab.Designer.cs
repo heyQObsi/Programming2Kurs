@@ -32,12 +32,6 @@ namespace _2KursProgramming.View.Tabs
         {
             splitContainer1 = new SplitContainer();
             OrderTable = new DataGridView();
-            Column_ID = new DataGridViewTextBoxColumn();
-            Column_Created = new DataGridViewTextBoxColumn();
-            Column_Status = new DataGridViewTextBoxColumn();
-            Column_Fullname = new DataGridViewTextBoxColumn();
-            Column_Address = new DataGridViewTextBoxColumn();
-            Column_Amount = new DataGridViewTextBoxColumn();
             OrderTxt = new Label();
             PriorityPanel = new Panel();
             OrderDeliveryTimeComboBox = new ComboBox();
@@ -55,6 +49,13 @@ namespace _2KursProgramming.View.Tabs
             OrderIDTxt = new Label();
             SelectedItemLabel = new Label();
             IdTextbox = new TextBox();
+            Column_ID = new DataGridViewTextBoxColumn();
+            Column_Created = new DataGridViewTextBoxColumn();
+            Column_Status = new DataGridViewTextBoxColumn();
+            Column_Fullname = new DataGridViewTextBoxColumn();
+            Column_Address = new DataGridViewTextBoxColumn();
+            Column_Amount = new DataGridViewTextBoxColumn();
+            Column_Total = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -105,7 +106,7 @@ namespace _2KursProgramming.View.Tabs
             OrderTable.AllowUserToResizeRows = false;
             OrderTable.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             OrderTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            OrderTable.Columns.AddRange(new DataGridViewColumn[] { Column_ID, Column_Created, Column_Status, Column_Fullname, Column_Address, Column_Amount });
+            OrderTable.Columns.AddRange(new DataGridViewColumn[] { Column_ID, Column_Created, Column_Status, Column_Fullname, Column_Address, Column_Amount, Column_Total });
             OrderTable.EditMode = DataGridViewEditMode.EditProgrammatically;
             OrderTable.Location = new Point(4, 24);
             OrderTable.Margin = new Padding(4, 3, 4, 3);
@@ -117,50 +118,6 @@ namespace _2KursProgramming.View.Tabs
             OrderTable.Size = new Size(491, 541);
             OrderTable.TabIndex = 3;
             OrderTable.SelectionChanged += OrderTable_SelectionChanged;
-            // 
-            // Column_ID
-            // 
-            Column_ID.DataPropertyName = "Id";
-            Column_ID.HeaderText = "Id";
-            Column_ID.Name = "Column_ID";
-            Column_ID.ReadOnly = true;
-            // 
-            // Column_Created
-            // 
-            Column_Created.DataPropertyName = "OrderData";
-            Column_Created.HeaderText = "Created";
-            Column_Created.Name = "Column_Created";
-            Column_Created.ReadOnly = true;
-            // 
-            // Column_Status
-            // 
-            Column_Status.DataPropertyName = "Status";
-            Column_Status.HeaderText = "Order Status";
-            Column_Status.Name = "Column_Status";
-            Column_Status.ReadOnly = true;
-            // 
-            // Column_Fullname
-            // 
-            Column_Fullname.DataPropertyName = "Fullname";
-            Column_Fullname.HeaderText = "Customer Full Name";
-            Column_Fullname.Name = "Column_Fullname";
-            Column_Fullname.ReadOnly = true;
-            Column_Fullname.Width = 200;
-            // 
-            // Column_Address
-            // 
-            Column_Address.DataPropertyName = "Address";
-            Column_Address.HeaderText = "Delivery Address";
-            Column_Address.Name = "Column_Address";
-            Column_Address.ReadOnly = true;
-            Column_Address.Width = 300;
-            // 
-            // Column_Amount
-            // 
-            Column_Amount.DataPropertyName = "Amount";
-            Column_Amount.HeaderText = "Amount";
-            Column_Amount.Name = "Column_Amount";
-            Column_Amount.ReadOnly = true;
             // 
             // OrderTxt
             // 
@@ -182,7 +139,7 @@ namespace _2KursProgramming.View.Tabs
             PriorityPanel.Controls.Add(OrderPriorityOptionsLabel);
             PriorityPanel.Location = new Point(225, 0);
             PriorityPanel.Name = "PriorityPanel";
-            PriorityPanel.Size = new Size(307, 124);
+            PriorityPanel.Size = new Size(306, 124);
             PriorityPanel.TabIndex = 23;
             // 
             // OrderDeliveryTimeComboBox
@@ -191,7 +148,7 @@ namespace _2KursProgramming.View.Tabs
             OrderDeliveryTimeComboBox.FormattingEnabled = true;
             OrderDeliveryTimeComboBox.Location = new Point(96, 36);
             OrderDeliveryTimeComboBox.Name = "OrderDeliveryTimeComboBox";
-            OrderDeliveryTimeComboBox.Size = new Size(140, 23);
+            OrderDeliveryTimeComboBox.Size = new Size(139, 23);
             OrderDeliveryTimeComboBox.TabIndex = 26;
             OrderDeliveryTimeComboBox.SelectedIndexChanged += OrderDeliveryTimeComboBox_SelectedIndexChanged;
             // 
@@ -222,7 +179,7 @@ namespace _2KursProgramming.View.Tabs
             PriceTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             PriceTxt.AutoSize = true;
             PriceTxt.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            PriceTxt.Location = new Point(464, 511);
+            PriceTxt.Location = new Point(463, 511);
             PriceTxt.Margin = new Padding(4, 0, 4, 0);
             PriceTxt.Name = "PriceTxt";
             PriceTxt.Size = new Size(58, 25);
@@ -235,7 +192,7 @@ namespace _2KursProgramming.View.Tabs
             AmountTxt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             AmountTxt.AutoSize = true;
             AmountTxt.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            AmountTxt.Location = new Point(467, 496);
+            AmountTxt.Location = new Point(466, 496);
             AmountTxt.Margin = new Padding(4, 0, 4, 0);
             AmountTxt.Name = "AmountTxt";
             AmountTxt.Size = new Size(53, 13);
@@ -250,7 +207,7 @@ namespace _2KursProgramming.View.Tabs
             OrderItemsListbox.Location = new Point(7, 302);
             OrderItemsListbox.Margin = new Padding(4, 3, 4, 3);
             OrderItemsListbox.Name = "OrderItemsListbox";
-            OrderItemsListbox.Size = new Size(520, 186);
+            OrderItemsListbox.Size = new Size(519, 186);
             OrderItemsListbox.TabIndex = 20;
             // 
             // OrderItemsTxt
@@ -271,7 +228,7 @@ namespace _2KursProgramming.View.Tabs
             AddressControl.Location = new Point(2, 125);
             AddressControl.Margin = new Padding(4, 3, 4, 3);
             AddressControl.Name = "AddressControl";
-            AddressControl.Size = new Size(528, 153);
+            AddressControl.Size = new Size(527, 153);
             AddressControl.TabIndex = 18;
             // 
             // StatusCombobox
@@ -343,6 +300,57 @@ namespace _2KursProgramming.View.Tabs
             IdTextbox.Size = new Size(142, 23);
             IdTextbox.TabIndex = 11;
             // 
+            // Column_ID
+            // 
+            Column_ID.DataPropertyName = "Id";
+            Column_ID.HeaderText = "Id";
+            Column_ID.Name = "Column_ID";
+            Column_ID.ReadOnly = true;
+            // 
+            // Column_Created
+            // 
+            Column_Created.DataPropertyName = "OrderData";
+            Column_Created.HeaderText = "Created";
+            Column_Created.Name = "Column_Created";
+            Column_Created.ReadOnly = true;
+            // 
+            // Column_Status
+            // 
+            Column_Status.DataPropertyName = "Status";
+            Column_Status.HeaderText = "Order Status";
+            Column_Status.Name = "Column_Status";
+            Column_Status.ReadOnly = true;
+            // 
+            // Column_Fullname
+            // 
+            Column_Fullname.DataPropertyName = "Fullname";
+            Column_Fullname.HeaderText = "Customer Full Name";
+            Column_Fullname.Name = "Column_Fullname";
+            Column_Fullname.ReadOnly = true;
+            Column_Fullname.Width = 200;
+            // 
+            // Column_Address
+            // 
+            Column_Address.DataPropertyName = "Address";
+            Column_Address.HeaderText = "Delivery Address";
+            Column_Address.Name = "Column_Address";
+            Column_Address.ReadOnly = true;
+            Column_Address.Width = 300;
+            // 
+            // Column_Amount
+            // 
+            Column_Amount.DataPropertyName = "Amount";
+            Column_Amount.HeaderText = "Amount";
+            Column_Amount.Name = "Column_Amount";
+            Column_Amount.ReadOnly = true;
+            // 
+            // Column_Total
+            // 
+            Column_Total.DataPropertyName = "TotalColumnCost";
+            Column_Total.HeaderText = "Total";
+            Column_Total.Name = "Column_Total";
+            Column_Total.ReadOnly = true;
+            // 
             // OrdersTab
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -390,5 +398,6 @@ namespace _2KursProgramming.View.Tabs
         private DataGridViewTextBoxColumn Column_Fullname;
         private DataGridViewTextBoxColumn Column_Address;
         private DataGridViewTextBoxColumn Column_Amount;
+        private DataGridViewTextBoxColumn Column_Total;
     }
 }

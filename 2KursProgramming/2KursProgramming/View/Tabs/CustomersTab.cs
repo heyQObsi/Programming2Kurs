@@ -1,4 +1,6 @@
 ﻿using _2KursProgramming.Model;
+using _2KursProgramming.Model.Discounts;
+using _2KursProgramming.Model.Enums;
 using _2KursProgramming.Services;
 using _2KursProgramming.View.Tabs.Controls;
 using System;
@@ -36,7 +38,7 @@ namespace _2KursProgramming.View.Tabs
         public CustomersTab()
         {
             InitializeComponent();
-            CustomersListbox.DataSource = customers;
+            //CustomersListbox.DataSource = customers;
             CustIdTextbox.Text = IdGenerator.GetCurrentId().ToString();
         }
         /// <summary>
@@ -138,6 +140,8 @@ namespace _2KursProgramming.View.Tabs
             CustIdTextbox.Text = CustTub?.Id.ToString();
             // Передача адресных данных в пользовательский элемент управления адресом.
             addressControl1.AddressSetter(CustTub?.Address.Index, CustTub?.Address.Country, CustTub?.Address.City, CustTub?.Address.Street, CustTub?.Address.Building, CustTub?.Address.Apartment);
+            DiscountListbox.DataSource = CustTub?.Discounts;
+            DiscountListbox.DisplayMember = "Info";
         }
         /// <summary>
         /// Обрабатывает нажатие кнопки редактирования данных выбранного покупателя.
@@ -160,6 +164,7 @@ namespace _2KursProgramming.View.Tabs
                     CustTub.Address.Street = addressControl1.AddressConstructor.Street;
                     CustTub.Address.Building = addressControl1.AddressConstructor.Building;
                     CustTub.Address.Apartment = addressControl1.AddressConstructor.Apartment;
+                    CustTub.Discounts = DiscountListbox.Items.Cast<IDiscount>().ToList();
                     // Обновление признака приоритетного покупателя.
                     CustTub.IsPriorety = PriorityCheckBox.Checked;
                     // Обновление элемента в списке покупателей.
@@ -169,6 +174,47 @@ namespace _2KursProgramming.View.Tabs
             catch (ArgumentException Ex)
             {
                 MessageBox.Show(Ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void DiscountAddButton_Click(object sender, EventArgs e)
+        {
+            Customer? CustTub = CustomersListbox.SelectedItem as Customer;
+            Form popupForm = new Form();
+            popupForm.Text = "Add Discount";
+            popupForm.Size = new Size(350, 180);
+            AddDiscountControl uc = new AddDiscountControl();
+            popupForm.Controls.Add(uc);
+            if (popupForm.ShowDialog() == DialogResult.OK)
+            {
+                Category category = uc.SelectedCategory;
+                if (CustTub.Discounts.OfType<PercentDiscount>().Any(d => d.DiscountCategory == category))
+                {
+                    MessageBox.Show("Скидка для данной категории уже существует!");
+                    return;
+                }
+                else
+                {
+                    PercentDiscount discount = new PercentDiscount();
+                    discount.DiscountCategory = category;
+                    CustTub.Discounts.Add(discount);
+                    popupForm.Close();
+                    DiscountListbox.DataSource = null;
+                    DiscountListbox.DataSource = CustTub.Discounts;
+                    DiscountListbox.DisplayMember = nameof(IDiscount.Info);
+                }
+            }
+        }
+
+        private void DiscountRemoveButton_Click(object sender, EventArgs e)
+        {
+            if ((IDiscount)DiscountListbox.SelectedItem is not PointsDiscount)
+            {
+                Customer? CustTub = CustomersListbox.SelectedItem as Customer;
+                CustTub.Discounts.Remove((IDiscount)DiscountListbox.SelectedItem);
+                DiscountListbox.DataSource = null;
+                DiscountListbox.DataSource = CustTub.Discounts;
+                DiscountListbox.DisplayMember = nameof(IDiscount.Info);
             }
         }
     }

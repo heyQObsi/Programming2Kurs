@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace _2KursProgramming.Services
+namespace _2KursProgramming.Model.Enums
 {
     public enum Category
     {
